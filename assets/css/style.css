@@ -1,0 +1,1505 @@
+/* 01. Setări generale — culori, fonturi, dimensiuni */
+:root {
+  --olive: #626637;
+  --sage: #93976a;
+  --gold: #e2b36c;
+  --paper: #f5f5ef;
+  --white: #fff;
+  --ink: #222320;
+  --gray: #80817d;
+  --muted: #585a54;
+  --line: #dedfd6;
+
+  --heading: "Manrope", sans-serif;
+  --body: "Nunito Sans", sans-serif;
+  --content: 1280px;
+  --gutter: clamp(22px, 6vw, 100px);
+  --space: clamp(80px, 8vw, 120px);
+  --radius: 10px;
+}
+
+/* Subsetul latin-ext include diacriticele românești. */
+@font-face {
+  font-family: "Manrope";
+  src: url("../fonts/manrope-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("../fonts/manrope-latin-ext.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0100-024F, U+1E00-1EFF;
+}
+
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("../fonts/nunito-sans-latin.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("../fonts/nunito-sans-latin-ext.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+  unicode-range: U+0100-024F, U+1E00-1EFF;
+}
+
+/* 02. Elemente comune */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font: 400 1.075rem/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, dl, dd, figure, fieldset {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  font-family: var(--heading);
+  font-weight: 550;
+  line-height: 1.12;
+  letter-spacing: -.042em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2.15rem, 3.65vw, 3.5rem);
+}
+
+h3 {
+  font-size: clamp(1.45rem, 2.2vw, 2rem);
+  letter-spacing: -.035em;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+button, input, select {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+button, select, summary, label[for] {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+p a, figcaption a {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+a, button, summary, label {
+  transition: color .2s, background-color .2s, opacity .2s;
+}
+
+:focus-visible, .sr-only:focus-visible + label {
+  outline: 3px solid #b46518;
+  outline-offset: 4px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only, .symbols, .skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link:focus {
+  position: absolute;
+  z-index: 3;
+  top: 12px;
+  left: 12px;
+  padding: 10px 24px;
+  background: var(--white);
+}
+
+.wrap {
+  width: min(var(--content), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--space);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  color: var(--olive);
+  font: 800 .765rem/1.4 var(--body);
+  text-transform: uppercase;
+  letter-spacing: .15em;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+}
+
+.note {
+  color: var(--muted);
+  font-size: .96rem;
+  line-height: 1.55;
+}
+
+.icon {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.button, .link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.button {
+  gap: 22px;
+  min-height: 56px;
+  padding: 8px 9px 8px 26px;
+  border-radius: 100px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.button .icon {
+  width: 38px;
+  height: 38px;
+  padding: 10px;
+  border-radius: 50%;
+  color: white;
+  background: var(--olive);
+  transition: transform .24s;
+}
+
+.button-small {
+  min-height: 46px;
+  padding: 6px 7px 6px 21px;
+  gap: 18px;
+  font-size: .94rem;
+}
+
+.button-small .icon {
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+}
+
+.button-dark {
+  background: var(--olive);
+  color: var(--white);
+}
+
+.button-dark .icon {
+  color: var(--olive);
+  background: var(--white);
+}
+
+.button:hover {
+  background: var(--paper);
+}
+
+.button-dark:hover {
+  background: var(--ink);
+}
+
+.button:hover .icon {
+  transform: rotate(45deg);
+}
+
+.link {
+  min-height: 44px;
+  color: var(--olive);
+}
+
+.link .icon {
+  width: 1.08em;
+  height: 1.08em;
+}
+
+.link:hover, nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+
+/* 03. Navigație */
+.site-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  color: var(--white);
+}
+
+.header-inner, .header-actions, .navigation, .languages, .brand {
+  display: flex;
+  align-items: center;
+}
+
+.header-inner {
+  min-height: 106px;
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(255 255 255 / 28%);
+}
+
+.brand {
+  gap: 10px;
+  font: 700 1.4rem/.99 var(--heading);
+  letter-spacing: -.042em;
+}
+
+.brand-mark {
+  --mark: var(--white);
+  --ground: var(--olive);
+  width: 48px;
+  height: 54px;
+}
+
+.navigation {
+  gap: clamp(20px, 2.6vw, 44px);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.menu-extra {
+  display: none;
+}
+
+.header-actions {
+  gap: clamp(20px, 2.7vw, 42px);
+}
+
+.languages {
+  gap: 10px;
+  font-size: .86rem;
+  letter-spacing: .04em;
+}
+
+.languages > * {
+  padding-block: 12px;
+}
+
+.languages > :first-child::after {
+  content: "/";
+  margin-left: 10px;
+  opacity: .6;
+  font-weight: 400;
+}
+
+.languages [aria-current] {
+  font-weight: 850;
+}
+
+.languages a:hover {
+  color: var(--gold);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+/* 04. Copertă */
+.hero {
+  position: relative;
+  isolation: isolate;
+  background: #192016;
+  color: var(--white);
+}
+
+.hero-image, .hero::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-image {
+  object-fit: cover;
+  object-position: 64% 52%;
+}
+
+.hero::after {
+  content: "";
+  background:
+    linear-gradient(to bottom, rgb(15 21 15 / 68%), transparent 33%),
+    linear-gradient(to right, rgb(12 22 13 / 43%), transparent 72%),
+    linear-gradient(to top, rgb(11 19 13 / 48%), transparent 40%);
+}
+
+.hero-inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  min-height: clamp(690px, 94vh, 1050px);
+  min-height: clamp(690px, 94svh, 1050px);
+  padding-block: 174px clamp(68px, 10vh, 142px);
+}
+
+.hero .eyebrow {
+  margin-bottom: 24px;
+  color: var(--white);
+}
+
+.hero .eyebrow::before {
+  background: var(--gold);
+  width: 38px;
+  height: 2px;
+}
+
+.hero .eyebrow span {
+  color: var(--gold);
+}
+
+h1 {
+  font-size: clamp(3rem, 6.05vw, 5.85rem);
+  font-weight: 500;
+  letter-spacing: -.054em;
+  word-spacing: .044em;
+  line-height: 1.075;
+  margin-left: -.045em;
+}
+
+.event-meta, .hero-actions {
+  display: flex;
+  align-items: center;
+}
+
+.event-meta {
+  margin: 30px 0 40px;
+  font-weight: 550;
+  font-size: clamp(1rem, 1.3vw, 1.18rem);
+  line-height: 1.25;
+}
+
+.event-meta > span {
+  display: inline-flex;
+  align-items: center;
+}
+
+.event-meta .icon {
+  margin-right: 10px;
+  width: 1.15em;
+}
+
+.event-meta > span + span {
+  margin-left: 22px;
+  padding-left: 22px;
+  border-left: 1px solid rgb(255 255 255 / 45%);
+}
+
+.hero-actions {
+  gap: 32px;
+}
+
+.hero-actions .link {
+  color: inherit;
+}
+
+.stamp {
+  width: clamp(106px, 10vw, 154px);
+  height: auto;
+  transform: rotate(10deg);
+}
+
+/* 05. Poveste și cifre */
+.intro {
+  text-align: center;
+}
+
+.intro .eyebrow {
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.intro .eyebrow::before {
+  display: none;
+}
+
+.statement {
+  max-width: 990px;
+  margin-inline: auto;
+  font: 520 clamp(2.15rem, 3.2vw, 3.15rem)/1.25 var(--heading);
+  letter-spacing: -.04em;
+  word-spacing: .035em;
+  text-wrap: balance;
+}
+
+.statement img {
+  vertical-align: -.16em;
+  object-fit: cover;
+  width: 2.25em;
+  height: .97em;
+  border-radius: 2em;
+  margin-inline: .04em;
+}
+
+.intro-text {
+  max-width: 670px;
+  margin: 28px auto 0;
+  color: var(--muted);
+  font-size: 1.14rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 62px auto 0;
+  max-width: 980px;
+}
+
+.facts div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: end;
+  gap: 6px;
+}
+
+.facts div + div {
+  border-left: 1px solid var(--line);
+}
+
+.facts dd {
+  font: 500 clamp(2.1rem, 3vw, 3rem)/1.12 var(--heading);
+  letter-spacing: -.042em;
+  color: var(--olive);
+}
+
+.facts dt {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* 06. Experiențe — text și imagini conectate prin butoane radio native */
+.stories {
+  border-top: 1px solid var(--line);
+}
+
+.stories-inner {
+  position: relative;
+  padding: 2.5% 0 2.5% 55%;
+  min-height: clamp(530px, 42vw, 610px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.story-list {
+  margin-top: 36px;
+}
+
+.story {
+  border-top: 1px solid var(--line);
+}
+
+.story:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.story label, summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 21px;
+  font: 600 1.28rem/1.35 var(--heading);
+  letter-spacing: -.028em;
+}
+
+.story label::after, summary::after {
+  content: "+";
+  font: 400 1.55rem/1 var(--body);
+  color: var(--olive);
+}
+
+.story label {
+  position: relative;
+  transition: color .2s ease;
+}
+
+.story label::before {
+  content: "−";
+  position: absolute;
+  inset: 50% 0 auto auto;
+  transform: translateY(-50%);
+  font: 400 1.55rem/1 var(--body);
+  color: var(--olive);
+  opacity: 0;
+}
+
+.story label::before, .story label::after {
+  transition: opacity .2s ease;
+}
+
+.story :checked + label::before {
+  opacity: 1;
+}
+
+.story :checked + label::after {
+  opacity: 0;
+}
+
+details[open] summary::after {
+  content: "−";
+}
+
+.story :checked + label, .story label:hover, summary:hover {
+  color: var(--olive);
+}
+
+.story p, details p {
+  max-width: 62ch;
+  padding: 0 5% 22px 0;
+  color: var(--muted);
+}
+
+.story img {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 47.5%;
+  height: 100%;
+  border-radius: var(--radius);
+  object-fit: cover;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .24s ease, visibility .24s;
+}
+
+.story input:checked ~ img {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.story p {
+  opacity: 1;
+  transition: opacity .24s ease;
+}
+
+.story input:not(:checked) ~ p {
+  display: none;
+}
+
+@starting-style {
+  .story input:checked ~ p {
+    opacity: 0;
+  }
+}
+
+/* 07. Program */
+.schedule {
+  background: var(--paper);
+}
+
+.section-head, .days h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.section-head {
+  align-items: flex-end;
+  margin-bottom: 60px;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+}
+
+.days h3 {
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--olive);
+  color: var(--olive);
+}
+
+.days h3 time {
+  font: 700 1rem var(--body);
+  letter-spacing: 0;
+}
+
+.agenda > div {
+  display: grid;
+  grid-template-columns: 7.5rem auto;
+  gap: 12px;
+  padding-block: 23px;
+}
+
+.agenda > div + div {
+  border-top: 1px solid var(--line);
+}
+
+.agenda dt {
+  font-weight: 750;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.agenda dd {
+  color: var(--muted);
+}
+
+/* 08. Hartă — alegerea zilei păstrează vizibil traseul de referință */
+.route {
+  display: grid;
+  grid-template-columns: 42% 51%;
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  grid-template-areas:
+    "heading map"
+    "switch map"
+    "notes map";
+  justify-content: space-between;
+  align-items: center;
+}
+
+.route-heading {
+  grid-area: heading;
+  align-self: end;
+}
+
+.switch {
+  grid-area: switch;
+  display: flex;
+  justify-self: start;
+  padding: 5px;
+  margin: 30px 0;
+  background: var(--paper);
+  border-radius: 50px;
+}
+
+.switch label {
+  padding: 10px 24px;
+  font-weight: 700;
+  font-size: .99rem;
+  border-radius: 50px;
+}
+
+.switch :checked + label {
+  background: var(--olive);
+  color: white;
+}
+
+.route-notes {
+  grid-area: notes;
+  align-self: start;
+}
+
+.route-notes h3 {
+  margin-bottom: 14px;
+  font-size: clamp(1.35rem, 1.8vw, 1.65rem);
+}
+
+.route-notes p {
+  color: var(--muted);
+  max-width: 47ch;
+}
+
+.route-notes .link {
+  margin: 12px 0;
+}
+
+.trail-map {
+  grid-area: map;
+}
+
+.trail-map svg {
+  display: block;
+  width: 100%;
+  background: var(--paper) url("../images/relief.svg") center / cover;
+  border-radius: var(--radius);
+}
+
+.track {
+  stroke: var(--olive);
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 7px;
+}
+
+.marker {
+  fill: var(--olive);
+  stroke: white;
+  stroke-width: 4px;
+}
+
+.map-labels, .compass {
+  fill: var(--ink);
+  font: 700 26px var(--body);
+  letter-spacing: -.02em;
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 7px;
+  stroke-linejoin: round;
+}
+
+.compass {
+  font-size: 21px;
+}
+
+.trail-map figcaption {
+  margin-top: 12px;
+  font-size: .81rem;
+  color: var(--muted);
+}
+
+/* Fără :has(), se văd simultan ambele porțiuni și descrierile. */
+.route:has(#day-1:checked) .route-notes .sunday,
+.route:has(#day-2:checked) .route-notes .saturday {
+  display: none;
+}
+
+.route:has(#day-1:checked) .trail-map .sunday,
+.route:has(#day-2:checked) .trail-map .saturday {
+  stroke-dasharray: 6 10;
+  opacity: .38;
+}
+
+@supports not selector(:has(*)) {
+  .switch { display: none; }
+}
+
+/* 09. Informații utile */
+.info {
+  display: grid;
+  grid-template-columns: 38% 56%;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+}
+
+details {
+  border-bottom: 1px solid var(--line);
+}
+
+summary {
+  list-style: none;
+  font-size: 1.175rem;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+details:first-child summary {
+  padding-top: 0;
+}
+
+details[open] summary {
+  color: var(--olive);
+}
+
+/* 10. Tarif și bilet */
+.booking {
+  background: var(--olive);
+  color: var(--white);
+}
+
+.booking-inner {
+  display: grid;
+  grid-template-columns: 46% 44%;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price .eyebrow {
+  color: var(--paper);
+}
+
+.amount {
+  font: 500 clamp(3.2rem, 5vw, 5rem)/1.1 var(--heading);
+  letter-spacing: -.055em;
+}
+
+.amount span {
+  font: 500 1.15rem var(--body);
+  letter-spacing: normal;
+}
+
+.price p + p {
+  margin-top: 22px;
+  color: var(--paper);
+}
+
+.registration {
+  border-top: 1px solid rgb(255 255 255 / 28%);
+  padding-top: 22px;
+  font-size: .96rem;
+}
+
+.ticket {
+  background: var(--white);
+  color: var(--ink);
+  padding: clamp(26px, 3.5vw, 52px);
+  border-radius: var(--radius);
+}
+
+.ticket h3 {
+  margin-bottom: 14px;
+}
+
+.ticket label {
+  display: block;
+  font-size: .97rem;
+  font-weight: 700;
+}
+
+.ticket input, .ticket select {
+  border-radius: 6px;
+  background: white;
+  border: 1px solid var(--gray);
+  padding: 10px 14px;
+  min-height: 46px;
+  font-size: 1rem;
+}
+
+.ticket input {
+  width: 100%;
+  margin: 8px 0 18px;
+}
+
+.ticket select {
+  min-width: 82px;
+}
+
+.quantity, .total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.total {
+  padding: 18px 0;
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  font-size: 1.2rem;
+  font-weight: 750;
+}
+
+.ticket .button {
+  width: 100%;
+  justify-content: space-between;
+}
+
+#print {
+  justify-content: center;
+  padding-inline: 16px;
+}
+
+.guest-name {
+  font-weight: 750;
+  margin-top: 16px;
+  overflow-wrap: anywhere;
+}
+
+#restart {
+  display: block;
+  margin: 12px auto 0;
+}
+
+/* 11. Subsol */
+footer {
+  color: var(--white);
+  background: var(--ink);
+}
+
+.footer-head, .footer-head nav, .credits {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+}
+
+.footer-head {
+  padding: 58px 0;
+}
+
+.footer-head nav {
+  font-size: 1rem;
+}
+
+.to-top {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--gray);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+
+.to-top:hover {
+  color: var(--ink);
+  background: var(--white);
+}
+
+.credits {
+  padding: 22px 0;
+  border-top: 1px solid #494b44;
+  color: #c4c6bc;
+  font-size: .875rem;
+}
+
+/* 12. Ecrane mai mici */
+@media (max-width: 1060px) {
+  .header-inner {
+    min-height: 88px;
+  }
+
+  .header-actions .button {
+    display: none;
+  }
+
+  .agenda > div {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .days {
+    gap: 6%;
+  }
+
+  .booking-inner {
+    grid-template-columns: 45% 49%;
+  }
+
+  .route {
+    grid-template-columns: 46% 49%;
+  }
+
+  .stories-inner {
+    padding-left: 52%;
+  }
+
+  .story img {
+    width: 46%;
+  }
+}
+
+@media (max-width: 800px) {
+  :root {
+    --space: 70px;
+  }
+
+  body {
+    font-size: 1.025rem;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    font-size: 1.22rem;
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 41px;
+    height: 46px;
+  }
+
+  .header-actions {
+    gap: 22px;
+  }
+
+  .menu-toggle {
+    display: grid;
+    place-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -8px;
+  }
+
+  .menu-toggle::before, .menu-toggle::after {
+    content: "";
+    width: 26px;
+    height: 1.5px;
+    margin-block: 3px;
+    background: currentColor;
+  }
+
+  .menu-toggle[aria-expanded="true"]::before {
+    transform: translateY(3.75px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"]::after {
+    transform: translateY(-3.75px) rotate(-45deg);
+  }
+
+  .navigation {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: var(--gutter);
+    right: var(--gutter);
+    background: var(--paper);
+    color: var(--ink);
+    padding: 18px 24px;
+    border-radius: var(--radius);
+  }
+
+  .navigation a {
+    display: block;
+    padding: 12px 0;
+  }
+
+  .navigation a + a {
+    border-top: 1px solid var(--line);
+  }
+
+  .navigation.is-open {
+    display: block;
+  }
+
+  /* Fără JS, meniul principal rămâne un rând de linkuri pe copertă. */
+  .header-inner:has(.menu-toggle[hidden]) .navigation {
+    position: static;
+    order: 3;
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 0 16px;
+    padding: 0;
+    font-size: .9rem;
+    color: inherit;
+    background: transparent;
+  }
+
+  .navigation .menu-extra {
+    color: var(--olive);
+  }
+
+  .header-inner:has(.menu-toggle[hidden]) .navigation a {
+    border: 0;
+  }
+
+  .header-inner:has(.menu-toggle[hidden]) .menu-extra {
+    display: none;
+  }
+
+  .hero-inner {
+    min-height: clamp(680px, 90svh, 900px);
+    padding-bottom: 60px;
+  }
+
+  .stamp {
+    display: none;
+  }
+
+  .hero-image {
+    object-position: 70% center;
+  }
+
+  .facts {
+    margin-top: 46px;
+  }
+
+  .intro-text {
+    font-size: 1.05rem;
+  }
+
+  .stories-inner {
+    padding: 0;
+    min-height: 0;
+  }
+
+  .story img {
+    position: static;
+    width: 100%;
+    height: clamp(230px, 64vw, 420px);
+    margin-bottom: 26px;
+    display: block;
+  }
+
+  .story input:not(:checked) ~ img {
+    display: none;
+  }
+
+  @starting-style {
+    .story input:checked ~ img {
+      opacity: 0;
+    }
+  }
+
+  .story label {
+    font-size: 1.17rem;
+  }
+
+  .story p, details p {
+    padding-right: 0;
+    max-width: none;
+  }
+
+  .section-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+
+  .route {
+    grid-template-columns: 1fr;
+    grid-template-areas: "heading" "switch" "map" "notes";
+    grid-template-rows: auto;
+  }
+
+  .route-notes {
+    margin-top: 30px;
+  }
+
+  .route-notes p {
+    max-width: 62ch;
+  }
+
+  .trail-map {
+    width: 100%;
+    max-width: 530px;
+  }
+
+  .info, .booking-inner {
+    grid-template-columns: 1fr;
+    gap: 46px;
+  }
+
+  .price .amount {
+    font-size: 3.75rem;
+  }
+
+  .ticket {
+    padding: clamp(22px, 6vw, 42px);
+  }
+
+  .footer-head nav {
+    gap: 18px;
+  }
+
+  .credits {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --space: 60px;
+  }
+
+  .header-inner {
+    min-height: 78px;
+  }
+
+  .languages {
+    font-size: .82rem;
+  }
+
+  .hero-inner {
+    padding: 138px 0 clamp(38px, 6vh, 60px);
+    min-height: clamp(630px, 96svh, 920px);
+  }
+
+  .hero {
+    --image-height: 79%;
+  }
+
+  .hero-image {
+    height: var(--image-height);
+    object-position: 76% center;
+  }
+
+  .hero::after {
+    background:
+      linear-gradient(to bottom, rgb(9 17 10 / 65%), transparent 23%),
+      linear-gradient(to bottom, transparent 31%, rgb(18 27 16 / 62%) 57%, #192016 var(--image-height));
+  }
+
+  .eyebrow {
+    font-size: .69rem;
+    gap: 9px;
+    letter-spacing: .12em;
+    margin-bottom: 16px;
+  }
+
+  .hero .eyebrow {
+    font-size: clamp(.6rem, 2.6vw, .72rem);
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+
+  .hero .eyebrow::before {
+    width: 24px;
+  }
+
+  h1 {
+    font-size: 10.65vw;
+    font-weight: 520;
+    line-height: 1.12;
+  }
+
+  html[lang="en"] h1 {
+    font-size: 9.65vw;
+  }
+
+  .event-meta {
+    margin: 24px 0 30px;
+    display: grid;
+    gap: 12px;
+    font-size: .98rem;
+  }
+
+  .event-meta > span + span {
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+
+  .hero-actions {
+    gap: 20px;
+  }
+
+  .hero-actions .button {
+    font-size: .93rem;
+    min-height: 51px;
+    gap: 13px;
+    padding: 7px 8px 7px 20px;
+  }
+
+  .hero-actions .link {
+    font-size: .91rem;
+    gap: 5px;
+  }
+
+  .hero-actions .icon {
+    flex-shrink: 0;
+  }
+
+  .hero-actions .button .icon {
+    width: 34px;
+    height: 34px;
+    padding: 8px;
+  }
+
+  .intro .eyebrow {
+    margin-bottom: 20px;
+  }
+
+  .statement {
+    font-size: clamp(1.7rem, 6.8vw, 2.15rem);
+  }
+
+  .statement br {
+    display: none;
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 32px;
+  }
+
+  .facts div:nth-child(odd) {
+    border: none;
+  }
+
+  .story-list {
+    margin-top: 22px;
+  }
+
+  .days {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .agenda > div {
+    padding-block: 16px;
+  }
+
+  .days h3 {
+    padding-bottom: 18px;
+  }
+
+  .switch label {
+    padding-inline: 21px;
+  }
+
+  .info {
+    gap: 35px;
+  }
+
+  summary {
+    font-size: 1.09rem;
+  }
+
+  .price .amount {
+    font-size: 3rem;
+  }
+
+  .ticket .button {
+    gap: 7px;
+    padding-left: 18px;
+    font-size: .93rem;
+  }
+
+  .footer-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding-block: 42px;
+  }
+
+  .footer-head nav {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    font-size: .95rem;
+  }
+}
+
+@media (max-width: 640px) and (max-height: 790px) {
+  .hero {
+    --image-height: 70%;
+  }
+}
+
+@media (min-width: 470px) and (max-width: 640px) and (max-height: 750px) {
+  .hero {
+    --image-height: 61%;
+  }
+}
+
+@media (max-width: 430px) {
+  .long-label {
+    display: none;
+  }
+
+  .hero-actions {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-actions {
+    gap: 12px;
+  }
+
+  .hero-actions .button {
+    font-size: .88rem;
+    gap: 8px;
+    padding-left: 15px;
+  }
+
+  .hero-actions .link {
+    font-size: .82rem;
+  }
+
+  .event-meta {
+    font-size: .9rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .header-actions {
+    gap: 12px;
+  }
+
+  .hero .eyebrow::before {
+    display: none;
+  }
+}
+
+/* 13. Accesibilitate și tipărirea biletului */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition: none !important;
+  }
+}
+
+@media print {
+  body:has(#demo-ticket:not([hidden])) :is(header, footer, main > :not(.booking), .price, button) {
+    display: none;
+  }
+
+  .booking {
+    background: white;
+  }
+
+  .booking-inner {
+    display: block;
+    max-width: 145mm;
+    padding-block: 15mm;
+  }
+
+  .ticket {
+    border: 1px solid var(--olive);
+    break-inside: avoid;
+  }
+
+  #demo-ticket {
+    outline: none;
+  }
+
+  #demo-ticket .eyebrow::before {
+    height: 0;
+    background: none;
+    border-top: 1px solid currentColor;
+  }
+}

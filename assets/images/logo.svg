@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 120">
+  <title>Poteci și Chitare</title>
+  <!-- Cap de chitară cu șase chei -->
+  <g fill="#626637">
+    <path d="M37 5h34q5 9 18 10l-4 100H23L19 15Q32 14 37 5Z"/>
+    <path d="M10 28h88v5H10zm0 28h88v5H10zm0 28h88v5H10z"/>
+    <rect x="3" y="23" width="12" height="15" rx="3"/>
+    <rect x="3" y="51" width="12" height="15" rx="3"/>
+    <rect x="3" y="79" width="12" height="15" rx="3"/>
+    <rect x="93" y="23" width="12" height="15" rx="3"/>
+    <rect x="93" y="51" width="12" height="15" rx="3"/>
+    <rect x="93" y="79" width="12" height="15" rx="3"/>
+  </g>
+  <!-- Apus, dealuri și cort -->
+  <circle cx="65" cy="42" r="14" fill="#E2B36C"/>
+  <path d="M21 71Q44 48 68 67Q75 60 87 60L85 115H23Z" fill="#93976A"/>
+  <path d="M22 90Q55 67 86 82L85 115H23Z" fill="#F5F5EF"/>
+  <path fill="#626637" d="m33 108 21-29 21 29H61l-7-15-7 15Z"/>
+</svg>

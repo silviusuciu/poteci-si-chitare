@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Poteci si Chitare//Weekend 2027//RO
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:poteci-20270612@silviusuciu.github.io
+DTSTAMP:20261217T150000Z
+DTSTART:20270612T050000Z
+DTEND:20270613T123000Z
+SUMMARY:Poteci și Chitare (proiect universitar)
+DESCRIPTION:Simulare. Nu reprezintă o rezervare. Plecare de la Gara Bistri
+ ța Nord la 08:00. Revenire duminică în jurul orei 15:30.
+LOCATION:Gara Bistrița Nord\, România
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
